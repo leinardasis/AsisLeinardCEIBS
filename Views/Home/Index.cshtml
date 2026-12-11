@@ -1,0 +1,19 @@
+@{ ViewData["Title"] = "Home"; }
+
+<h1 class="mb-3">Campus Equipment Inventory</h1>
+<p>Manage laboratory equipment, categories, borrowers, and borrowing records.</p>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <a asp-controller="Equipments" asp-action="Index" class="btn btn-primary w-100">Manage Equipment</a>
+    </div>
+    <div class="col-md-6">
+        <a asp-controller="Categories" asp-action="Index" class="btn btn-primary w-100">Manage Categories</a>
+    </div>
+    <div class="col-md-6">
+        <a asp-controller="Borrowers" asp-action="Index" class="btn btn-primary w-100">Manage Borrowers</a>
+    </div>
+    <div class="col-md-6">
+        <a asp-controller="BorrowRecords" asp-action="Index" class="btn btn-primary w-100">Manage Borrow Records</a>
+    </div>
+</div>

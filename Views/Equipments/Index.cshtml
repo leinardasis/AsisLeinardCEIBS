@@ -28,6 +28,7 @@
 <table class="table table-bordered table-striped align-middle">
     <thead class="table-dark">
         <tr>
+            <th>ID</th>
             <th>Asset Tag</th>
             <th>Item Name</th>
             <th>Brand</th>
@@ -44,6 +45,7 @@
         @foreach (var e in Model)
         {
             <tr>
+                <td>@e.Id</td>
                 <td>@e.AssetTag</td>
                 <td>@e.ItemName</td>
                 <td>@e.Brand</td>

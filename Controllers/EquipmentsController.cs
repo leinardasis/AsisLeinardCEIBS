@@ -41,6 +41,7 @@ public class EquipmentsController : Controller
         if (id == null) return NotFound();
         var equipment = await _context.Equipments
             .Include(e => e.Category)
+            .Include(e => e.BorrowRecords)
             .FirstOrDefaultAsync(e => e.Id == id);
         return equipment == null ? NotFound() : View(equipment);
     }
@@ -48,7 +49,7 @@ public class EquipmentsController : Controller
     public IActionResult Create()
     {
         ViewData["CategoryId"] = new SelectList(_context.Categories, "Id", "Name");
-        return View();
+        return View(new Equipment { DateAcquired = DateTime.Today });
     }
 
     [HttpPost, ValidateAntiForgeryToken]
@@ -101,8 +102,19 @@ public class EquipmentsController : Controller
     [HttpPost, ActionName("Delete"), ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        var equipment = await _context.Equipments.FindAsync(id);
+        var equipment = await _context.Equipments
+            .Include(e => e.Category)
+            .Include(e => e.BorrowRecords)
+            .FirstOrDefaultAsync(e => e.Id == id);
         if (equipment == null) return NotFound();
+
+        if (equipment.BorrowRecords.Any())
+        {
+            ModelState.AddModelError(string.Empty,
+                "Cannot delete this equipment because it has borrowing records. Delete those records first.");
+            return View("Delete", equipment);
+        }
+
         _context.Equipments.Remove(equipment);
         await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));

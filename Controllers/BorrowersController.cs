@@ -58,15 +58,27 @@ public class BorrowersController : Controller
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null) return NotFound();
-        var borrower = await _context.Borrowers.FirstOrDefaultAsync(b => b.Id == id);
+        var borrower = await _context.Borrowers
+            .Include(b => b.BorrowRecords)
+            .FirstOrDefaultAsync(b => b.Id == id);
         return borrower == null ? NotFound() : View(borrower);
     }
 
     [HttpPost, ActionName("Delete"), ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        var borrower = await _context.Borrowers.FindAsync(id);
+        var borrower = await _context.Borrowers
+            .Include(b => b.BorrowRecords)
+            .FirstOrDefaultAsync(b => b.Id == id);
         if (borrower == null) return NotFound();
+
+        if (borrower.BorrowRecords.Any())
+        {
+            ModelState.AddModelError(string.Empty,
+                "Cannot delete this borrower because they have borrowing records. Delete those records first.");
+            return View("Delete", borrower);
+        }
+
         _context.Borrowers.Remove(borrower);
         await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));

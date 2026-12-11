@@ -23,7 +23,7 @@ public class BorrowRecordsController : Controller
     {
         ViewData["BorrowerId"] = new SelectList(_context.Borrowers, "Id", "FullName");
         ViewData["EquipmentId"] = new SelectList(_context.Equipments, "Id", "ItemName");
-        return View();
+        return View(new BorrowRecord { BorrowDate = DateTime.Today });
     }
 
     [HttpPost, ValidateAntiForgeryToken]
@@ -92,8 +92,14 @@ public class BorrowRecordsController : Controller
     [HttpPost, ActionName("Delete"), ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        var record = await _context.BorrowRecords.FindAsync(id);
+        var record = await _context.BorrowRecords
+            .Include(r => r.Equipment)
+            .FirstOrDefaultAsync(r => r.Id == id);
         if (record == null) return NotFound();
+
+        if (!record.IsReturned && record.Equipment != null)
+            record.Equipment.AvailableStock += record.Quantity;
+
         _context.BorrowRecords.Remove(record);
         await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
