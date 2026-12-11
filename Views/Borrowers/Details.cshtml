@@ -1,0 +1,46 @@
+@model InventoryMvcApp.Models.Borrower
+@{ ViewData["Title"] = "Borrower Details"; }
+
+<h1>Borrower Details</h1>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">ID</dt>
+    <dd class="col-sm-9">@Model.Id</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.FullName)</dt>
+    <dd class="col-sm-9">@Model.FullName</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.IdNumber)</dt>
+    <dd class="col-sm-9">@Model.IdNumber</dd>
+</dl>
+
+<h2 class="h4 mt-4">Borrowing History</h2>
+@if (Model.BorrowRecords.Count == 0)
+{
+    <p>No borrowing records for this borrower.</p>
+}
+else
+{
+    <table class="table table-bordered table-striped align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Equipment</th>
+                <th>Quantity</th>
+                <th>Borrow Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var record in Model.BorrowRecords)
+            {
+                <tr>
+                    <td>@record.Equipment?.ItemName</td>
+                    <td>@record.Quantity</td>
+                    <td>@record.BorrowDate.ToString("yyyy-MM-dd")</td>
+                    <td>@(record.IsReturned ? "Returned" : "Borrowed")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+<a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>

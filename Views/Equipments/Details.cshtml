@@ -1,0 +1,30 @@
+@model InventoryMvcApp.Models.Equipment
+@{ ViewData["Title"] = "Equipment Details"; }
+
+<h1>Equipment Details</h1>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">ID</dt>
+    <dd class="col-sm-9">@Model.Id</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.AssetTag)</dt>
+    <dd class="col-sm-9">@Model.AssetTag</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ItemName)</dt>
+    <dd class="col-sm-9">@Model.ItemName</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Brand)</dt>
+    <dd class="col-sm-9">@Model.Brand</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.CategoryId)</dt>
+    <dd class="col-sm-9">@Model.Category?.Name</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.UnitCost)</dt>
+    <dd class="col-sm-9">@Model.UnitCost.ToString("C")</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.TotalQuantity)</dt>
+    <dd class="col-sm-9">@Model.TotalQuantity</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.AvailableStock)</dt>
+    <dd class="col-sm-9">@Model.AvailableStock</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DateAcquired)</dt>
+    <dd class="col-sm-9">@Model.DateAcquired.ToString("yyyy-MM-dd")</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.IsOperational)</dt>
+    <dd class="col-sm-9">@(Model.IsOperational ? "Operational" : "Under Repair")</dd>
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+<a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>

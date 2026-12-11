@@ -1,0 +1,45 @@
+@model IEnumerable<InventoryMvcApp.Models.BorrowRecord>
+@{ ViewData["Title"] = "Borrow Records"; }
+
+<h1 class="mb-3">Borrow Records</h1>
+<p><a asp-action="Create" class="btn btn-success mb-2">+ New Borrow</a></p>
+
+<table class="table table-bordered table-striped align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Borrower</th>
+            <th>Equipment</th>
+            <th>Qty</th>
+            <th>Borrow Date</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.Borrower?.FullName</td>
+                <td>@r.Equipment?.ItemName</td>
+                <td>@r.Quantity</td>
+                <td>@r.BorrowDate.ToString("yyyy-MM-dd")</td>
+                <td>
+                    @if (r.IsReturned)
+                    { <span class="badge bg-success">Returned</span> }
+                    else
+                    { <span class="badge bg-warning text-dark">Borrowed</span> }
+                </td>
+                <td>
+                    @if (!r.IsReturned)
+                    {
+                        <form asp-action="Return" asp-route-id="@r.Id" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-outline-warning">Return</button>
+                        </form>
+                    }
+                    <a asp-action="Delete" asp-route-id="@r.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
